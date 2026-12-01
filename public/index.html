@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,16 +17,16 @@
     <div class="nav-title">WORKSPACE</div>
 
     <nav>
-      <a class="active" href="#">⌂ &nbsp; Home</a>
-      <a href="#">✧ &nbsp; Ask DECIDE</a>
-      <a href="#">◈ &nbsp; Research</a>
-      <a href="#">▤ &nbsp; My Decisions</a>
-      <a href="#">▦ &nbsp; Projects</a>
-      <a href="#">♧ &nbsp; Business Lab</a>
+      <a class="active" href="#" data-nav="home"><span class="nav-ico">⌂</span><span class="nav-txt">Home</span></a>
+      <a href="#" data-nav="ask"><span class="nav-ico">✧</span><span class="nav-txt">Ask DECIDE</span></a>
+      <a href="#" data-nav="research"><span class="nav-ico">◈</span><span class="nav-txt">Research</span></a>
+      <a href="#" data-nav="decisions"><span class="nav-ico">▤</span><span class="nav-txt">My Decisions</span></a>
+      <a href="#" data-nav="projects"><span class="nav-ico">▦</span><span class="nav-txt">Projects</span></a>
+      <a href="#" data-nav="business"><span class="nav-ico">♧</span><span class="nav-txt">Business Lab</span></a>
     </nav>
 
     <div class="sidebar-bottom">
-      <button id="themeToggle">☼ Change Theme</button>
+      <button id="themeToggle"><span class="theme-ico">☾</span><span class="theme-txt">Dark Mode</span></button>
       <div class="profile">Your Workspace</div>
     </div>
   </aside>
@@ -35,31 +34,33 @@
   <main class="main">
 
     <header>
-      <span class="breadcrumb">Workspace / Home</span>
+      <span class="breadcrumb" id="breadcrumb">Workspace / Home</span>
       <div class="avatar">D</div>
     </header>
 
-    <section class="welcome">
-      <span class="eyebrow">YOUR PERSONAL DECISION INTELLIGENCE</span>
-      <h1>Clarity begins with<br><span>one question.</span></h1>
-      <p>Whatever you're facing, let's figure it out together.</p>
+    <section class="welcome" id="welcomeSection">
+      <span class="eyebrow" id="welcomeEyebrow">YOUR PERSONAL DECISION INTELLIGENCE</span>
+      <h1 id="welcomeTitle">Clarity begins with<br><span>one question.</span></h1>
+      <p id="welcomeDesc">Whatever you're facing, let's figure it out together.</p>
     </section>
 
-    <section class="ask-card">
-      <div class="ai-symbol">✧</div>
-      <h2>What's on your mind?</h2>
-      <p>Describe your problem. DECIDE will help you find the right path.</p>
+    <section class="ask-card" id="askSection">
+      <div class="ai-symbol" id="askSymbol">✧</div>
+      <h2 id="askTitle">What's on your mind?</h2>
+      <p id="askDesc">Describe your problem. DECIDE will help you find the right path.</p>
+
+      <div id="quickPrompts" class="quick-prompts"></div>
 
       <textarea id="problemInput"
         placeholder="I'm trying to decide whether..."></textarea>
 
       <div class="input-bottom">
-        <span>Be specific. Better context, better decisions.</span>
-       <button id="sendButton">Analyze <span>→</span></button>
+        <span id="inputHint">Be specific. Better context, better decisions.</span>
+        <button id="sendButton">Analyze <span>→</span></button>
       </div>
     </section>
 
-    <section class="categories">
+    <section class="categories" id="categoriesSection">
       <h3>EXPLORE YOUR POSSIBILITIES</h3>
 
       <div class="category-grid">
@@ -81,7 +82,7 @@
           <p>Find clarity in difficult choices.</p>
         </div>
 
-       <div class="category-card" data-category="ideas">
+        <div class="category-card" data-category="ideas">
           <span>⌘</span>
           <h4>Ideas & Projects</h4>
           <p>Turn ideas into real plans.</p>
