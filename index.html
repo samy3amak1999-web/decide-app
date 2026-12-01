@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DECIDE — Think Clearly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">D</div>
+      <span>DECIDE</span>
+    </div>
+
+    <div class="nav-title">WORKSPACE</div>
+
+    <nav>
+      <a class="active" href="#" data-nav="home"><span class="nav-ico">⌂</span><span class="nav-txt">Home</span></a>
+      <a href="#" data-nav="ask"><span class="nav-ico">✧</span><span class="nav-txt">Ask DECIDE</span></a>
+      <a href="#" data-nav="research"><span class="nav-ico">◈</span><span class="nav-txt">Research</span></a>
+      <a href="#" data-nav="decisions"><span class="nav-ico">▤</span><span class="nav-txt">My Decisions</span></a>
+      <a href="#" data-nav="projects"><span class="nav-ico">▦</span><span class="nav-txt">Projects</span></a>
+      <a href="#" data-nav="business"><span class="nav-ico">♧</span><span class="nav-txt">Business Lab</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="themeToggle"><span class="theme-ico">☾</span><span class="theme-txt">Dark Mode</span></button>
+      <div class="profile">Your Workspace</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header>
+      <span class="breadcrumb" id="breadcrumb">Workspace / Home</span>
+      <div class="avatar">D</div>
+    </header>
+
+    <section class="welcome" id="welcomeSection">
+      <span class="eyebrow" id="welcomeEyebrow">YOUR PERSONAL DECISION INTELLIGENCE</span>
+      <h1 id="welcomeTitle">Clarity begins with<br><span>one question.</span></h1>
+      <p id="welcomeDesc">Whatever you're facing, let's figure it out together.</p>
+    </section>
+
+    <section class="ask-card" id="askSection">
+      <div class="ai-symbol" id="askSymbol">✧</div>
+      <h2 id="askTitle">What's on your mind?</h2>
+      <p id="askDesc">Describe your problem. DECIDE will help you find the right path.</p>
+
+      <div id="quickPrompts" class="quick-prompts"></div>
+
+      <textarea id="problemInput"
+        placeholder="I'm trying to decide whether..."></textarea>
+
+      <div class="input-bottom">
+        <span id="inputHint">Be specific. Better context, better decisions.</span>
+        <button id="sendButton">Analyze <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="categories" id="categoriesSection">
+      <h3>EXPLORE YOUR POSSIBILITIES</h3>
+
+      <div class="category-grid">
+        <div class="category-card" data-category="buying">
+          <span>◈</span>
+          <h4>Buying Decisions</h4>
+          <p>Choose smarter, spend better.</p>
+        </div>
+
+        <div class="category-card" data-category="business">
+          <span>▣</span>
+          <h4>Business & Growth</h4>
+          <p>Discover your next opportunity.</p>
+        </div>
+
+        <div class="category-card" data-category="life">
+          <span>✧</span>
+          <h4>Life Decisions</h4>
+          <p>Find clarity in difficult choices.</p>
+        </div>
+
+        <div class="category-card" data-category="ideas">
+          <span>⌘</span>
+          <h4>Ideas & Projects</h4>
+          <p>Turn ideas into real plans.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="result" class="result"></div>
+
+    <footer>DECIDE © 2026 — THINK CLEARLY. CHOOSE WISELY.</footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
