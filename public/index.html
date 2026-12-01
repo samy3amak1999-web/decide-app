@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DECIDE — Think Clearly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">D</div>
+      <span>DECIDE</span>
+    </div>
+
+    <div class="nav-title">WORKSPACE</div>
+
+    <nav>
+      <a class="active" href="#">⌂ &nbsp; Home</a>
+      <a href="#">✧ &nbsp; Ask DECIDE</a>
+      <a href="#">◈ &nbsp; Research</a>
+      <a href="#">▤ &nbsp; My Decisions</a>
+      <a href="#">▦ &nbsp; Projects</a>
+      <a href="#">♧ &nbsp; Business Lab</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="themeToggle">☼ Change Theme</button>
+      <div class="profile">Your Workspace</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header>
+      <span class="breadcrumb">Workspace / Home</span>
+      <div class="avatar">D</div>
+    </header>
+
+    <section class="welcome">
+      <span class="eyebrow">YOUR PERSONAL DECISION INTELLIGENCE</span>
+      <h1>Clarity begins with<br><span>one question.</span></h1>
+      <p>Whatever you're facing, let's figure it out together.</p>
+    </section>
+
+    <section class="ask-card">
+      <div class="ai-symbol">✧</div>
+      <h2>What's on your mind?</h2>
+      <p>Describe your problem. DECIDE will help you find the right path.</p>
+
+      <textarea id="problemInput"
+        placeholder="I'm trying to decide whether..."></textarea>
+
+      <div class="input-bottom">
+        <span>Be specific. Better context, better decisions.</span>
+       <button id="sendButton">Analyze <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h3>EXPLORE YOUR POSSIBILITIES</h3>
+
+      <div class="category-grid">
+        <div class="category-card" data-category="buying">
+          <span>◈</span>
+          <h4>Buying Decisions</h4>
+          <p>Choose smarter, spend better.</p>
+        </div>
+
+        <div class="category-card" data-category="business">
+          <span>▣</span>
+          <h4>Business & Growth</h4>
+          <p>Discover your next opportunity.</p>
+        </div>
+
+        <div class="category-card" data-category="life">
+          <span>✧</span>
+          <h4>Life Decisions</h4>
+          <p>Find clarity in difficult choices.</p>
+        </div>
+
+       <div class="category-card" data-category="ideas">
+          <span>⌘</span>
+          <h4>Ideas & Projects</h4>
+          <p>Turn ideas into real plans.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="result" class="result"></div>
+
+    <footer>DECIDE © 2026 — THINK CLEARLY. CHOOSE WISELY.</footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
