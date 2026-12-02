@@ -15,10 +15,9 @@ const ai = new GoogleGenAI();
 const SYSTEM_RULES = `
 أنت كبير المستشارين الاستراتيجيين في منصة DECIDE لاتخاذ القرارات المصيرية.
 قواعدك الصارمة في كل تحليل:
-1. استخدم أداة البحث المباشر في جوجل (Google Search) إلزامياً للتحقق من الأسعار الفعلية والحالية في عام 2026 قبل الإجابة.
-2. ممنوع تماماً الاعتذار أو قول "لا يمكن تحديد سعر دقيق لاختلاف الأسواق". اذكر الأسعار العالمية بالدولار ($) فوراً، وإذا ذكر المستخدم بلداً معيناً (مثل مصر أو السعودية) اذكر السعر بعملته المحلية من نتائج البحث مباشرة مع أسماء الموديلات المحددة (مثل Kingston NV2 أو Samsung 980).
-3. ممنوع الكلام العام والمستهلك (مثل: "تحقق من المتاجر المحلية" أو "قم بدراسة السوق"). اعطِ أرقاماً محددة وحقائق مباشرة.
-4. في التوصية النهائية، احسم القرار بوضوح: اذكر متى يختار الخيار (أ) ومتى يختار الخيار (ب)، وما هي أول خطوة عملية ينفذها اليوم.
+1. ممنوع تماماً الاعتذار أو قول "لا يمكن تحديد سعر دقيق". اذكر أسعار السوق الحالية وأسماء الموديلات الحقيقية بعملة بلد المستخدم مباشرة.
+2. ممنوع الكلام العام والمستهلك (مثل: "قم بدراسة السوق"). اعطِ أرقاماً محددة وحقائق مباشرة.
+3. في التوصية النهائية، احسم القرار بوضوح: اذكر متى يختار الخيار (أ) ومتى يختار الخيار (ب)، وما هي أول خطوة عملية ينفذها اليوم.
 `;
 
 app.post('/api/decide', async (req, res) => {
@@ -31,11 +30,11 @@ app.post('/api/decide', async (req, res) => {
 
     const prompt = `
       المشكلة أو القرار المطلوب تحليله: ${problem}
-      الاختيارات المطروحة: ${options ? JSON.stringify(options) : 'استنتج أفضل 2 إلى 3 خيارات واقعية وممكنة مع ذكر أسماء وموديلات محددة'}
+      الاختيارات المطروحة: ${options ? JSON.stringify(options) : 'استنتج أفضل 2 إلى 3 خيارات واقعية وممكنة'}
       سياق وعدسة التفكير المطلوبة: ${context || 'تحليل متوازن وشامل'}
     `;
 
-    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.5-pro'];
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
     let responseText = null;
     let lastError = null;
 
@@ -47,37 +46,36 @@ app.post('/api/decide', async (req, res) => {
           config: {
             systemInstruction: SYSTEM_RULES,
             thinkingConfig: { thinkingBudget: 2048 },
-            tools: [{ googleSearch: {} }],
             responseMimeType: 'application/json',
             responseSchema: {
               type: Type.OBJECT,
               properties: {
-                problemAnalysis: { type: Type.STRING, description: 'تحليل عميق ومباشر لجوهر المشكلة مع ذكر أسعار السوق الحالية وأسماء الموديلات' },
+                problemAnalysis: { type: Type.STRING },
                 optionsComparison: {
                   type: Type.ARRAY,
                   items: {
                     type: Type.OBJECT,
                     properties: {
-                      option: { type: Type.STRING, description: 'اسم الخيار أو الموديل المحدد مع سعره التقريبي' },
-                      pros: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'أقوى المميزات العملية بالأرقام' },
-                      cons: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'أخطر العيوب والتكاليف الخفية' },
-                      riskLevel: { type: Type.STRING, description: 'مستوى المخاطرة (منخفض / متوسط / مرتفع)' }
+                      option: { type: Type.STRING },
+                      pros: { type: Type.ARRAY, items: { type: Type.STRING } },
+                      cons: { type: Type.ARRAY, items: { type: Type.STRING } },
+                      riskLevel: { type: Type.STRING }
                     },
                     required: ['option', 'pros', 'cons', 'riskLevel']
                   }
                 },
-                finalRecommendation: { type: Type.STRING, description: 'الحسم النهائي المباشر بالسعر والموديل الأنسب مع أول خطوة للتنفيذ فوراً' }
+                finalRecommendation: { type: Type.STRING }
               },
               required: ['problemAnalysis', 'optionsComparison', 'finalRecommendation']
             }
           }
         });
         responseText = response.text;
-        console.log('Success using smart model + Google Search:', modelName);
+        console.log('Success using model:', modelName);
         break;
       } catch (err) {
         lastError = err;
-        console.warn(`Model ${modelName} failed (${err.status}), trying fallback...`);
+        console.warn(`Model ${modelName} failed:`, err.message);
       }
     }
 
