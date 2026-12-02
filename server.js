@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, Type } from '@google/genai';
 
 dotenv.config();
 
@@ -10,8 +10,16 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
-
 const ai = new GoogleGenAI();
+
+const SYSTEM_RULES = `
+أنت كبير المستشارين الاستراتيجيين في منصة DECIDE لاتخاذ القرارات المصيرية.
+قواعدك الصارمة في كل تحليل:
+1. استخدم أداة البحث المباشر في جوجل (Google Search) إلزامياً للتحقق من الأسعار الفعلية والحالية في عام 2026 قبل الإجابة.
+2. ممنوع تماماً الاعتذار أو قول "لا يمكن تحديد سعر دقيق لاختلاف الأسواق". اذكر الأسعار العالمية بالدولار ($) فوراً، وإذا ذكر المستخدم بلداً معيناً (مثل مصر أو السعودية) اذكر السعر بعملته المحلية من نتائج البحث مباشرة مع أسماء الموديلات المحددة (مثل Kingston NV2 أو Samsung 980).
+3. ممنوع الكلام العام والمستهلك (مثل: "تحقق من المتاجر المحلية" أو "قم بدراسة السوق"). اعطِ أرقاماً محددة وحقائق مباشرة.
+4. في التوصية النهائية، احسم القرار بوضوح: اذكر متى يختار الخيار (أ) ومتى يختار الخيار (ب)، وما هي أول خطوة عملية ينفذها اليوم.
+`;
 
 app.post('/api/decide', async (req, res) => {
   try {
@@ -22,24 +30,12 @@ app.post('/api/decide', async (req, res) => {
     }
 
     const prompt = `
-      أنت مساعد خبير في اتخاذ القرارات لتطبيق يُدعى DECIDE.
-      قم بتحليل المشكلة التالية وأعد الإجابة بصيغة JSON فقط بدون أي نص خارج الـ JSON:
-      المشكلة: ${problem}
-      الاختيارات: ${options ? JSON.stringify(options) : 'اقترح أفضل الخيارات'}
-      معلومات إضافية: ${context || 'لا يوجد'}
-
-      المفاتيح المطلوبة في الـ JSON:
-      {
-        "problemAnalysis": "تحليل مختصر للمشكلة",
-        "optionsComparison": [
-          { "option": "اسم الخيار", "pros": ["ميزة 1"], "cons": ["عيب 1"], "riskLevel": "منخفض / متوسط / مرتفع" }
-        ],
-        "finalRecommendation": "التوصية النهائية"
-      }
+      المشكلة أو القرار المطلوب تحليله: ${problem}
+      الاختيارات المطروحة: ${options ? JSON.stringify(options) : 'استنتج أفضل 2 إلى 3 خيارات واقعية وممكنة مع ذكر أسماء وموديلات محددة'}
+      سياق وعدسة التفكير المطلوبة: ${context || 'تحليل متوازن وشامل'}
     `;
 
-    // تجربة الموديلات المتاحة تلقائياً لضمان عدم حدوث خطأ 404
-    const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-4-hydrogen', 'gemini-2.5-flash'];
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-2.5-pro'];
     let responseText = null;
     let lastError = null;
 
@@ -48,25 +44,56 @@ app.post('/api/decide', async (req, res) => {
         const response = await ai.models.generateContent({
           model: modelName,
           contents: prompt,
-          config: { responseMimeType: 'application/json' },
+          config: {
+            systemInstruction: SYSTEM_RULES,
+            thinkingConfig: { thinkingBudget: 2048 },
+            tools: [{ googleSearch: {} }],
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: Type.OBJECT,
+              properties: {
+                problemAnalysis: { type: Type.STRING, description: 'تحليل عميق ومباشر لجوهر المشكلة مع ذكر أسعار السوق الحالية وأسماء الموديلات' },
+                optionsComparison: {
+                  type: Type.ARRAY,
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      option: { type: Type.STRING, description: 'اسم الخيار أو الموديل المحدد مع سعره التقريبي' },
+                      pros: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'أقوى المميزات العملية بالأرقام' },
+                      cons: { type: Type.ARRAY, items: { type: Type.STRING }, description: 'أخطر العيوب والتكاليف الخفية' },
+                      riskLevel: { type: Type.STRING, description: 'مستوى المخاطرة (منخفض / متوسط / مرتفع)' }
+                    },
+                    required: ['option', 'pros', 'cons', 'riskLevel']
+                  }
+                },
+                finalRecommendation: { type: Type.STRING, description: 'الحسم النهائي المباشر بالسعر والموديل الأنسب مع أول خطوة للتنفيذ فوراً' }
+              },
+              required: ['problemAnalysis', 'optionsComparison', 'finalRecommendation']
+            }
+          }
         });
         responseText = response.text;
-        console.log('Success using model:', modelName);
+        console.log('Success using smart model + Google Search:', modelName);
         break;
       } catch (err) {
         lastError = err;
-        if (err.status !== 404) throw err; // لو الخطأ مش 404 اخرج فوراً واعرضه
+        console.warn(`Model ${modelName} failed (${err.status}), trying fallback...`);
       }
     }
 
     if (!responseText) throw lastError;
 
-    res.json(JSON.parse(responseText));
+    const cleanedJson = responseText
+      .replace(/^```json\s*/i, '')
+      .replace(/```\s*$/, '')
+      .replace(/,\s*([}\]])/g, '$1')
+      .trim();
+
+    res.json(JSON.parse(cleanedJson));
 
   } catch (error) {
     console.error('FULL ERROR:', error);
-    // إرجاع سبب الخطأ الحقيقي مباشرة بدل إخفائه
-    res.status(500).json({ 
+    res.status(500).json({
       error: error.message || 'خطأ غير معروف',
       status: error.status || 500
     });
