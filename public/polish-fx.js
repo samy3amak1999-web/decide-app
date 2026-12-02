@@ -147,21 +147,4 @@
       }
     });
   };
-    // تمرير الشاشة تلقائياً بنعومة نحو النتيجة فور ظهورها
-  const autoScrollResultDiv = document.getElementById("result");
-  if (autoScrollResultDiv) {
-    const scrollObserver = new MutationObserver(function() {
-      if (document.getElementById("printResultBtn") && !autoScrollResultDiv.dataset.scrolled) {
-        autoScrollResultDiv.dataset.scrolled = "true";
-        setTimeout(function() {
-          autoScrollResultDiv.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 120);
-      } else if (!document.getElementById("printResultBtn")) {
-        delete autoScrollResultDiv.dataset.scrolled;
-      }
-    });
-    scrollObserver.observe(autoScrollResultDiv, { childList: true, subtree: true });
-  }
-
-  
 })();
