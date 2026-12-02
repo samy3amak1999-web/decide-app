@@ -56,7 +56,7 @@ body {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 3px;
-  margin-bottom: 55px;
+  margin-bottom: 45px;
   color: var(--text);
   transition: .2s ease;
 }
@@ -93,18 +93,18 @@ body {
   letter-spacing: 2px;
   color: var(--muted);
   font-weight: 700;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 nav {
   display: grid;
-  gap: 9px;
+  gap: 7px;
 }
 
 nav a {
   text-decoration: none;
   color: var(--muted);
-  padding: 13px;
+  padding: 11px 13px;
   border-radius: 10px;
   font-size: 14px;
   transition: .2s ease;
@@ -153,9 +153,12 @@ nav a.active {
 }
 
 .profile {
-  margin-top: 20px;
+  margin-top: 16px;
   color: var(--muted);
   font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Main */
@@ -186,12 +189,13 @@ header {
   border-radius: 50%;
   background: var(--blue);
   color: white;
+  font-weight: bold;
 }
 
 /* Welcome */
 
 .welcome {
-  margin: 70px 0 35px;
+  margin: 60px 0 35px;
 }
 
 .eyebrow {
@@ -398,8 +402,6 @@ h1 span {
   margin-top: 5px;
 }
 
-/* Selected Category */
-
 .category-card.selected {
   border: 1px solid var(--blue);
   background: rgba(57, 133, 255, 0.1);
@@ -407,7 +409,7 @@ h1 span {
   transform: translateY(-4px);
 }
 
-/* Result */
+/* Result & Settings Cards */
 
 .result {
   margin-top: 25px;
@@ -431,6 +433,125 @@ h1 span {
   color: var(--blue);
 }
 
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.settings-card h3 {
+  font-size: 17px;
+  margin-bottom: 16px;
+  color: var(--blue);
+}
+
+.setting-row {
+  margin-bottom: 16px;
+}
+
+.setting-row label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.setting-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.setting-input:focus {
+  border-color: var(--blue);
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.plan-box {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.plan-box.pro {
+  border: 1.5px solid var(--blue);
+  background: rgba(49, 95, 202, 0.05);
+}
+
+.plan-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(49, 95, 202, 0.15);
+  color: var(--blue);
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+.plan-price {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 8px 0 14px;
+}
+
+.plan-price span {
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.plan-features {
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.plan-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: .2s ease;
+}
+
+.plan-btn.primary {
+  background: linear-gradient(135deg, #1677ff, #6941ff);
+  color: white;
+  border: none;
+}
+
+.plan-btn.primary:hover {
+  filter: brightness(1.1);
+}
+
 /* Footer */
 
 footer {
@@ -442,99 +563,81 @@ footer {
   letter-spacing: 1px;
 }
 
-/* Animations */
+/* Print / PDF Styles */
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
+@media print {
+  .sidebar, header, .welcome, .ask-card, .categories, footer, #copyResultBtn, #printResultBtn, .followup-box {
+    display: none !important;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.category-grid {
-  animation: fadeIn .7s ease both;
-}
-
-.category-card:nth-child(1) { animation: fadeIn .6s ease .1s both; }
-.category-card:nth-child(2) { animation: fadeIn .6s ease .2s both; }
-.category-card:nth-child(3) { animation: fadeIn .6s ease .3s both; }
-.category-card:nth-child(4) { animation: fadeIn .6s ease .4s both; }
-
-/* Responsive Mobile Fixes */
-
-@media (max-width: 750px) {
-  .sidebar {
-    width: 68px;
-    padding: 20px 8px;
-    align-items: center;
-  }
-
-  .brand {
-    justify-content: center;
-    margin-bottom: 35px;
-  }
-
-  .brand span,
-  .nav-title,
-  nav a .nav-txt,
-  #themeToggle .theme-txt,
-  .profile {
-    display: none;
-  }
-
-  nav {
-    width: 100%;
-    justify-items: center;
-  }
-
-  nav a {
-    justify-content: center;
-    padding: 12px;
-    width: 44px;
-    height: 44px;
-  }
-
-  nav a .nav-ico {
-    font-size: 18px;
-  }
-
-  nav a:hover,
-  nav a.active {
-    transform: none;
-    border-left: none;
-    border-bottom: 2px solid var(--blue);
-  }
-
-  #themeToggle {
-    width: 44px;
-    height: 44px;
-    padding: 0;
-  }
-
   .main {
-    margin-left: 68px;
-    width: calc(100% - 68px);
-    padding: 20px 14px;
+    margin: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
   }
-
-  .welcome {
-    margin-top: 35px;
-  }
-
-  .category-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .input-bottom {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  #sendButton {
-    width: 100%;
-  }
+  body {
+background: white !important;
+color: black !important;
+}
+}
+/* Responsive Mobile Fixes */
+@media (max-width: 750px) {
+.sidebar {
+width: 68px;
+padding: 20px 8px;
+align-items: center;
+}
+.brand {
+justify-content: center;
+margin-bottom: 30px;
+}
+.brand span,
+.nav-title,
+nav a .nav-txt,
+#themeToggle .theme-txt,
+.profile {
+display: none;
+}
+nav {
+width: 100%;
+justify-items: center;
+}
+nav a {
+justify-content: center;
+padding: 10px;
+width: 44px;
+height: 44px;
+}
+nav a .nav-ico {
+font-size: 18px;
+}
+nav a:hover,
+nav a.active {
+transform: none;
+border-left: none;
+border-bottom: 2px solid var(--blue);
+}
+#themeToggle {
+width: 44px;
+height: 44px;
+padding: 0;
+}
+.main {
+margin-left: 68px;
+width: calc(100% - 68px);
+padding: 20px 14px;
+}
+.welcome {
+margin-top: 35px;
+}
+.category-grid,
+.plans-grid {
+grid-template-columns: 1fr;
+}
+.input-bottom {
+align-items: stretch;
+flex-direction: column;
+}
+#sendButton {
+width: 100%;
+}
 }
