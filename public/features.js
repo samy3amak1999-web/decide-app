@@ -1,13 +1,31 @@
 (function() {
   const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyBsuN2gjVd1Z1hRZNJdZCUmszN_fvpbSbc",
-    authDomain: "://firebaseapp.com",
+    apiKey: "AIzaSyBsuN2gjVd1Z1hRZNJdZCuMszN_fvpbSbc",
+    authDomain: "decide-9468c" + ".firebaseapp.com",
     projectId: "decide-9468c"
   };
 
-  if (window.firebase && !window.firebase.apps.length) {
-    window.firebase.initializeApp(FIREBASE_CONFIG);
+  function initFirebaseAuto() {
+    if (window.firebase) {
+      if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
+      return;
+    }
+       const base = "https://" + "www.gstatic.com" + "/firebasejs/10.12.0/";
+
+    const s1 = document.createElement("script");
+    s1.src = base + "firebase-app-compat.js";
+    s1.onload = function() {
+      const s2 = document.createElement("script");
+      s2.src = base + "firebase-auth-compat.js";
+      s2.onload = function() {
+        if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
+      };
+      document.head.appendChild(s2);
+    };
+    document.head.appendChild(s1);
   }
+  initFirebaseAuto();
+
 
   let selectedLens = "balanced";
 
