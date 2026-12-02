@@ -10,8 +10,7 @@
       if (!window.firebase.apps.length) window.firebase.initializeApp(FIREBASE_CONFIG);
       return;
     }
-       const base = "https://" + "www.gstatic.com" + "/firebasejs/10.12.0/";
-
+    const base = "https://" + "://gstatic.com" + "/firebasejs/10.12.0/";
     const s1 = document.createElement("script");
     s1.src = base + "firebase-app-compat.js";
     s1.onload = function() {
@@ -26,10 +25,128 @@
   }
   initFirebaseAuto();
 
+  // 1. حقن تحسينات التصميم البصري وتنسيق الجدول الزمني
+  
+    // 1. حقن تحسينات التصميم البصري الشاملة (السجل + البطاقات + الجدول الزمني)
+  const enhancedStyles = document.createElement("style");
+  enhancedStyles.textContent = `
+    .card, .category-card, .option-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease !important;
+      border-radius: 16px !important;
+    }
+    .category-card:hover, .option-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(49, 95, 202, 0.12);
+    }
+    .analyze-btn {
+      background: linear-gradient(135deg, #315FCA 0%, #4F46E5 100%) !important;
+      box-shadow: 0 6px 20px rgba(49, 95, 202, 0.3) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    /* تنسيق بطاقات السجل في قسم My Decisions */
+    #result > div {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .history-item {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 12px !important;
+      padding: 16px 18px !important;
+      margin-bottom: 10px !important;
+      background: var(--surface, #161e2e) !important;
+      border: 1px solid var(--border, rgba(255,255,255,0.08)) !important;
+      border-radius: 14px !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12) !important;
+    }
+    .history-item strong, .history-title {
+      font-size: 14.5px !important;
+      color: var(--text, #f1f5f9) !important;
+      display: block !important;
+      margin-bottom: 4px !important;
+    }
+    .history-meta {
+      font-size: 12px !important;
+      color: var(--muted, #94a3b8) !important;
+    }
+    .history-actions {
+      display: flex !important;
+      gap: 8px !important;
+      align-items: center !important;
+    }
+    .history-actions button, .history-item button {
+      padding: 7px 13px !important;
+      border-radius: 9px !important;
+      border: 1px solid var(--border, rgba(255,255,255,0.12)) !important;
+      background: rgba(49, 95, 202, 0.12) !important;
+      color: var(--text, #f1f5f9) !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      cursor: pointer !important;
+    }
+    .history-actions button:last-child, .history-item button:last-child {
+      background: rgba(239, 68, 68, 0.12) !important;
+      color: #f87171 !important;
+      border-color: rgba(239, 68, 68, 0.25) !important;
+    }
+    /* تنسيق الجدول الزمني بالتواريخ */
+    .roadmap-card {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    .roadmap-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+    .roadmap-table th {
+      text-align: inherit;
+      padding: 10px 12px;
+      background: rgba(49, 95, 202, 0.08);
+      color: var(--blue);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+    }
+    .roadmap-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .roadmap-table tr:last-child td {
+      border-bottom: none;
+    }
+    .date-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(49, 95, 202, 0.12);
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .step-check {
+      width: 17px;
+      height: 17px;
+      accent-color: #10b981;
+      cursor: pointer;
+    }
+  `;
+  document.head.appendChild(enhancedStyles);
 
+ 
   let selectedLens = "balanced";
 
   const lenses = [
+      { id: "advocate", label: "🏛️ المحامي (إقناع الطرف الآخر)", prompt: "CRITICAL INSTRUCTION: Act as a brilliant Persuasion Lawyer & Master Negotiator (المحامي). Your mission is to defend the user's idea and build an undeniable, persuasive case to convince a skeptical person (investor, partner, manager, or family member). Provide: 1) The strongest 3 logical & financial arguments, 2) How to frame the idea around the other person's self-interest, and 3) Ready-to-say sharp replies to their top 3 expected objections." },
     { id: "balanced", label: "⚖ Balanced", prompt: "" },
     { id: "devil", label: "😈 Devil's Advocate", prompt: "CRITICAL INSTRUCTION: Act as a strict Devil's Advocate. Challenge the user's assumption, expose hidden flaws, worst-case scenarios, and blind spots brutally and honestly." },
     { id: "rule10", label: "⏳ 10-10-10 Rule", prompt: "CRITICAL INSTRUCTION: Apply the 10-10-10 Rule. Explicitly analyze the consequences and emotional impact of this decision after 10 minutes, after 10 months, and after 10 years." }
@@ -175,78 +292,68 @@
 
   const askCard = document.getElementById("askSection");
   const problemInput = document.getElementById("problemInput");
-
-  if (askCard && problemInput) {
-    const lensBar = document.createElement("div");
-    lensBar.style.cssText = "display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center;";
-
-    const titleSpan = document.createElement("span");
-    titleSpan.textContent = "Thinking Style:";
-    titleSpan.style.cssText = "font-size: 11px; font-weight: bold; color: var(--muted); margin-right: 4px;";
-    lensBar.appendChild(titleSpan);
-
-    lenses.forEach(function(lens) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = lens.label;
-      btn.dataset.lens = lens.id;
-      btn.className = "prompt-chip lens-btn";
-      if (lens.id === "balanced") {
-        btn.style.borderColor = "var(--blue)";
-        btn.style.color = "var(--blue)";
-        btn.style.fontWeight = "bold";
-      }
-
-      btn.addEventListener("click", function() {
-        selectedLens = lens.id;
-        lensBar.querySelectorAll(".lens-btn").forEach(function(b) {
-          b.style.borderColor = "var(--border)";
-          b.style.color = "var(--text)";
-          b.style.fontWeight = "normal";
-        });
-        btn.style.borderColor = "var(--blue)";
-        btn.style.color = "var(--blue)";
-        btn.style.fontWeight = "bold";
-      });
-
-      lensBar.appendChild(btn);
-    });
-
-    askCard.insertBefore(lensBar, problemInput);
-  }
-
-  const catCards = document.querySelectorAll(".category-card");
-  catCards.forEach(function(card) {
-    card.addEventListener("click", function() {
-      catCards.forEach(function(item) { item.classList.remove("selected"); });
-      card.classList.add("selected");
-      const category = card.dataset.category;
-      const categoryNames = {
-        buying: "Buying Decisions",
-        business: "Business & Growth",
-        life: "Life Decisions",
-        ideas: "Ideas & Projects"
-      };
-      if (problemInput) {
-        problemInput.placeholder = "Describe your " + (categoryNames[category] || "") + " decision...";
-        problemInput.focus();
-      }
-    });
-  });
-
-  const originalFetch = window.fetch;
-  window.fetch = function(url, options) {
-    if (url === "/api/decide" && options && options.body) {
-      try {
-        const bodyObj = JSON.parse(options.body);
-
-        const detected = detectCountryFromText(bodyObj.problem);
-        if (detected && detected !== getSavedCountry()) {
-          setSavedCountry(detected, true);
-        }
-
-        const activeCode = getSavedCountry();
-        const activeCountry = countriesList.find(function(c) { return c.code === activeCode; });
+if (askCard && problemInput) {
+const lensBar = document.createElement("div");
+lensBar.style.cssText = "display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center;";
+const titleSpan = document.createElement("span");
+titleSpan.textContent = "Thinking Style:";
+titleSpan.style.cssText = "font-size: 11px; font-weight: bold; color: var(--muted); margin-right: 4px;";
+lensBar.appendChild(titleSpan);
+lenses.forEach(function(lens) {
+const btn = document.createElement("button");
+btn.type = "button";
+btn.textContent = lens.label;
+btn.dataset.lens = lens.id;
+btn.className = "prompt-chip lens-btn";
+if (lens.id === "balanced") {
+btn.style.borderColor = "var(--blue)";
+btn.style.color = "var(--blue)";
+btn.style.fontWeight = "bold";
+}
+btn.addEventListener("click", function() {
+selectedLens = lens.id;
+lensBar.querySelectorAll(".lens-btn").forEach(function(b) {
+b.style.borderColor = "var(--border)";
+b.style.color = "var(--text)";
+b.style.fontWeight = "normal";
+});
+btn.style.borderColor = "var(--blue)";
+btn.style.color = "var(--blue)";
+btn.style.fontWeight = "bold";
+});
+lensBar.appendChild(btn);
+});
+askCard.insertBefore(lensBar, problemInput);
+}
+const catCards = document.querySelectorAll(".category-card");
+catCards.forEach(function(card) {
+card.addEventListener("click", function() {
+catCards.forEach(function(item) { item.classList.remove("selected"); });
+card.classList.add("selected");
+const category = card.dataset.category;
+const categoryNames = {
+buying: "Buying Decisions",
+business: "Business & Growth",
+life: "Life Decisions",
+ideas: "Ideas & Projects"
+};
+if (problemInput) {
+problemInput.placeholder = "Describe your " + (categoryNames[category] || "") + " decision...";
+problemInput.focus();
+}
+});
+});
+const originalFetch = window.fetch;
+window.fetch = function(url, options) {
+if (url === "/api/decide" && options && options.body) {
+try {
+const bodyObj = JSON.parse(options.body);
+const detected = detectCountryFromText(bodyObj.problem);
+if (detected && detected !== getSavedCountry()) {
+setSavedCountry(detected, true);
+}
+const activeCode = getSavedCountry();
+const activeCountry = countriesList.find(function(c) { return c.code === activeCode; });
 let extraContext = "";
 if (activeCountry && activeCode !== "AUTO") {
 extraContext += " USER LOCATION & CURRENCY: The user is located in " + activeCountry.name + ". Always prioritize local market prices in " + activeCountry.currency + " and local availability in " + activeCountry.name + ".";
@@ -266,6 +373,52 @@ return originalFetch.apply(this, arguments);
 function getRecommendationText() {
 const recBox = resultDiv.querySelector("div[style*='16,185,129'] p");
 return recBox ? recBox.textContent.trim() : "Clarity begins with one question.";
+}
+// 2. دالة تنسيق التواريخ وبناء الجدول الزمني للتنفيذ
+function formatFutureDate(daysToAdd, isAr) {
+const d = new Date();
+d.setDate(d.getDate() + daysToAdd);
+return d.toLocaleDateString(isAr ? "ar-EG" : "en-US", {
+weekday: "short",
+month: "short",
+day: "numeric",
+year: "numeric"
+});
+}
+function buildTimelineTable(recText) {
+const isAr = /[\u0600-\u06FF]/.test(recText);
+const steps = isAr ? [
+{ dayOffset: 0, label: "اليوم (البداية)", action: "تأكيد المواصفات/الشروط ومقارنة 3 عروض أو بدائل فعلية", status: "جاهز للبدء" },
+{ dayOffset: 3, label: "بعد 3 أيام", action: "فحص التكاليف الخفية أو تجربة الخيار الأفضل عملياً", status: "قيد التخطيط" },
+{ dayOffset: 7, label: "بعد أسبوع", action: "حسم القرار النهائي والبدء في التنفيذ الفعلي", status: "مرحلة الحسم" },
+{ dayOffset: 30, label: "بعد شهر", action: "مراجعة النتائج وقياس العائد الفعلي من القرار", status: "متابعة" }
+] : [
+{ dayOffset: 0, label: "Today (Start)", action: "Verify exact specs/terms & compare top 3 real offers", status: "Ready" },
+{ dayOffset: 3, label: "In 3 Days", action: "Audit hidden costs & test/validate the top choice", status: "Planned" },
+{ dayOffset: 7, label: "In 1 Week", action: "Commit to final decision & execute action step", status: "Milestone" },
+{ dayOffset: 30, label: "In 1 Month", action: "Review real-world outcome & ROI of your choice", status: "Review" }
+];
+const wrapper = document.createElement("div");
+wrapper.id = "decisionTimelineCard";
+wrapper.className = "roadmap-card";
+if (isAr) wrapper.style.direction = "rtl";
+let rowsHtml = "";
+steps.forEach(function(st) {
+const exactDate = formatFutureDate(st.dayOffset, isAr);
+rowsHtml += `
+📅 \({exactDate}</span><div style="font-size:11px;color:var(--muted);margin-top:3px;">\){st.label}${st.action}${st.status}`;
+});
+wrapper.innerHTML = `
+
+🗓 ${isAr ? "الجدول الزمني المقترح للتنفيذ بالتواريخ" : "Action Roadmap & Target Dates"}
+${isAr ? "حدّد المربعات لمتابعة تقدمك" : "Check boxes to track progress"}
+
+${rowsHtml}
+
+✓	${isAr ? "التاريخ المستهدف" : "Target Date"}	${isAr ? "الخطوة المطلوبة" : "Action Step"}	${isAr ? "الحالة" : "Stage"}
+
+`;
+return wrapper;
 }
 const resultDiv = document.getElementById("result");
 if (resultDiv) {
@@ -329,6 +482,13 @@ const tweetText = "✧ DECIDE AI Recommendation:\n" + shortRec + "\n\n";
 window.open("twitter.com" + encodeURIComponent(tweetText) + "&url=" + encodeURIComponent(window.location.origin), "_blank");
 });
 btnContainer.appendChild(xBtn);
+// حقن الجدول الزمني بالتواريخ تلقائياً أسفل التوصية
+if (!document.getElementById("decisionTimelineCard")) {
+const recText = getRecommendationText();
+const timelineEl = buildTimelineTable(recText);
+const resultCard = printBtn.closest(".card") || resultDiv;
+resultCard.appendChild(timelineEl);
+}
 }
 });
 observer.observe(resultDiv, { childList: true, subtree: true });
@@ -387,3 +547,112 @@ link.href = canvas.toDataURL("image/png");
 link.click();
 }
 })();
+  // تحويل قسم My Decisions إلى جدول منظم بالتواريخ والأزرار المنفصلة
+  function upgradeMyDecisionsToTable() {
+    if (!resultDiv) return;
+    const viewButtons = resultDiv.querySelectorAll("button");
+    let hasHistoryButtons = false;
+    viewButtons.forEach(function(b) {
+      if (b.textContent.trim() === "View Analysis") hasHistoryButtons = true;
+    });
+
+    if (!hasHistoryButtons || document.getElementById("historyProTable")) return;
+
+    const historyData = JSON.parse(localStorage.getItem("decide_history") || "[]");
+    if (!historyData.length) return;
+
+    let rows = "";
+    historyData.forEach(function(item, idx) {
+      const dateStr = item.date || new Date().toLocaleDateString();
+      const catStr = item.mode || "home";
+      rows += `
+        <tr style="border-bottom: 1px solid var(--border, rgba(255,255,255,0.08));">
+          <td style="padding: 12px; white-space: nowrap;"><span class="date-pill">📅 ${dateStr}</span></td>
+          <td style="padding: 12px; font-weight: 500; line-height: 1.5;">${item.problem}</td>
+          <td style="padding: 12px;"><span style="padding: 3px 9px; border-radius: 8px; background: rgba(16,185,129,0.12); color: #10b981; font-size: 11px; font-weight: 600;">${catStr}</span></td>
+          <td style="padding: 12px; white-space: nowrap;">
+            <button type="button" class="tbl-view-btn" data-idx="${idx}" style="padding: 6px 12px; border-radius: 8px; border: 1px solid #315FCA; background: rgba(49,95,202,0.15); color: #79A2FF; font-size: 12px; font-weight: 600; cursor: pointer; margin-right: 6px;">👁 View</button>
+            <button type="button" class="tbl-del-btn" data-idx="${idx}" style="padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(239,68,68,0.3); background: rgba(239,68,68,0.12); color: #f87171; font-size: 12px; font-weight: 600; cursor: pointer;">🗑 Delete</button>
+          </td>
+        </tr>
+      `;
+    });
+
+    resultDiv.innerHTML = `
+      <div class="card" id="historyProTable" style="padding: 20px; border-radius: 16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="margin:0; font-size:16px; color:var(--blue);">📋 سجل القرارات السابقة (${historyData.length})</h3>
+          <span style="font-size:12px; color:var(--muted);">مرتبة بالتاريخ</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="roadmap-table" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>القرار / السؤال</th>
+                <th>القسم</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+
+    // ربط أزرار العرض والحذف في الجدول الجديد
+    resultDiv.querySelectorAll(".tbl-view-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const i = Number(btn.dataset.idx);
+        const target = historyData[i];
+        if (!target || !target.data) return;
+        const d = target.data;
+        let optsHtml = (d.optionsComparison || []).map(function(o) {
+          return `<div class="option-card" style="padding:14px; margin-bottom:10px; border:1px solid var(--border); border-radius:12px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <strong>${o.option}</strong>
+              <span style="font-size:12px; color:#f59e0b;">${o.riskLevel}</span>
+            </div>
+            <div style="font-size:13px; color:#10b981;">✓ ${(o.pros || []).join(" • ")}</div>
+            <div style="font-size:13px; color:#f87171; margin-top:4px;">✕ ${(o.cons || []).join(" • ")}</div>
+          </div>`;
+        }).join("");
+
+        resultDiv.innerHTML = `
+          <div class="card" style="padding:20px;">
+            <button type="button" id="backToHistoryBtn" class="copy-btn" style="margin-bottom:14px;">← رجوع إلى الجدول</button>
+            <h3 style="margin-top:0; color:var(--blue);">${target.problem}</h3>
+            <p style="line-height:1.7;">${d.problemAnalysis || ""}</p>
+            ${optsHtml}
+            <div style="padding:16px; border-radius:12px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); margin-top:12px;">
+              <strong style="color:#10b981;">التوصية النهائية:</strong>
+              <p style="margin:6px 0 0 0; line-height:1.7;">${d.finalRecommendation || ""}</p>
+            </div>
+          </div>
+        `;
+        document.getElementById("backToHistoryBtn").addEventListener("click", function() {
+          const navLink = document.querySelector("nav a[data-nav='decisions']");
+          if (navLink) navLink.click();
+        });
+      });
+    });
+
+    resultDiv.querySelectorAll(".tbl-del-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        const i = Number(btn.dataset.idx);
+        historyData.splice(i, 1);
+        localStorage.setItem("decide_history", JSON.stringify(historyData));
+        const navLink = document.querySelector("nav a[data-nav='decisions']");
+        if (navLink) navLink.click();
+      });
+    });
+  }
+  const resultDiv = document.getElementById("result");
+  if (resultDiv) {
+
+    const historyObserver = new MutationObserver(function() {
+      upgradeMyDecisionsToTable();
+    });
+    
+    historyObserver.observe(resultDiv, { childList: true, subtree: true });
+  }
